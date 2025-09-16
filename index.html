@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather — Simple (Open-Meteo)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container" id="app" role="main">
+    <header>
+      <div class="brand">Weather</div>
+    </header>
+
+    <section class="card weather" aria-label="Current weather" data-weather>
+      <div>
+        <p class="temp" data-temp>--<span class="unit">°C</span></p>
+        <p class="condition" aria-live="polite">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 7h18M3 11h18M3 15h18M3 19h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span data-condition>—</span>
+        </p>
+      </div>
+
+      <div class="meta">
+        <p class="location" data-location>—</p>
+        <p class="datetime">
+          <time id="time" datetime="">—</time>
+        </p>
+      </div>
+    </section>
+
+    <nav role="search" aria-label="Search city">
+      <div class="card">
+        <form class="search" id="searchForm" autocomplete="off">
+          <label for="q" class="sr-only">Search for location</label>
+          <input id="q" name="q" type="search" placeholder="Search for a city (e.g., Delhi)" required />
+          <button type="submit" id="searchBtn" aria-label="Search">Search</button>
+        </form>
+      </div>
+    </nav>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
+
+

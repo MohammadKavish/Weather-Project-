@@ -1,0 +1,120 @@
+/* ---------- CSS RESET (modern, minimal) ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html:focus-within{scroll-behavior:smooth}
+body{margin:0;min-height:100svh;line-height:1.5;-webkit-font-smoothing:antialiased}
+img,svg,video,canvas{display:block;max-width:100%}
+input,button,textarea,select{font:inherit}
+:where(button){cursor:pointer}
+
+/* ---------- THEME ---------- */
+:root{
+  --bg: hsl(230 20% 98%);
+  --fg: hsl(230 15% 10%);
+  --muted: hsl(230 10% 45%);
+  --card: hsl(0 0% 100%);
+  --accent: hsl(220 90% 56%);
+  --ring: hsl(220 90% 56% / 35%);
+  --shadow: 0 10px 30px hsl(230 40% 20% / 10%);
+  --radius: 1.25rem;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg: hsl(230 30% 6%);
+    --fg: hsl(230 15% 92%);
+    --muted: hsl(230 10% 70%);
+    --card: hsl(230 25% 10%);
+    --accent: hsl(210 90% 60%);
+    --ring: hsl(210 90% 60% / 35%);
+    --shadow: 0 10px 30px hsl(210 50% 2% / 40%);
+  }
+}
+
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--fg);
+  background: radial-gradient(1200px 800px at 70% 0%, hsl(220 90% 96%), var(--bg));
+  display:grid;place-items:center;padding:2rem;
+}
+
+/* ---------- LAYOUT ---------- */
+.container{
+  width:min(960px, 100%);
+  display:grid;
+  gap:1.25rem;
+}
+
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+}
+
+.brand{font-weight:700;letter-spacing:.3px}
+
+.card{
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(1rem, 2vw + .5rem, 2rem);
+}
+
+.weather{
+  display:grid;
+  grid-template-columns: 1fr auto;
+  align-items:center;
+  gap:1.25rem;
+}
+@media (max-width: 520px){
+  .weather{grid-template-columns:1fr}
+}
+
+/* Temperature block */
+.temp{
+  font-size: clamp(3rem, 6vw + 1rem, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing:-.5px;
+}
+.temp .unit{font-size: .45em; opacity:.8; margin-left:.1em}
+
+.meta{
+  display:flex;flex-direction:column;gap:.25rem;align-items:flex-end;text-align:right;
+}
+.location{font-size: clamp(1rem, .8rem + .5vw, 1.25rem);font-weight:600}
+.datetime{color:var(--muted)}
+
+/* Condition line */
+.condition{
+  display:flex;align-items:center;gap:.75rem;margin-top:.25rem;color:var(--muted)
+}
+.condition svg{inline-size:1.25rem; block-size:1.25rem; flex:none;opacity:.9}
+
+/* Search form */
+nav[role="search"] .card{padding: .75rem}
+.search{
+  display:flex;gap:.5rem;align-items:center;
+}
+.search input[type="search"]{
+  flex:1;
+  padding:.75rem 1rem;
+  border-radius: .9rem;
+  border:1px solid hsl(0 0% 80% / .4);
+  background:transparent; color:var(--fg);
+  outline: none;
+}
+.search input[type="search"]:focus{box-shadow:0 0 0 .25rem var(--ring); border-color:transparent}
+
+.search button{
+  padding:.75rem 1rem;
+  border-radius:.9rem;
+  border:0;
+  background:var(--accent);
+  color:white;
+  font-weight:600;
+}
+.search button:focus-visible{outline: .25rem solid var(--ring); outline-offset:2px}
+
+/* Utilities */
+.sr-only{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
